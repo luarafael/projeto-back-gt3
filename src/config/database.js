@@ -8,8 +8,15 @@ module.exports = {
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
 
-  // linha extra
   logging: false,
+
+  dialectOptions: {
+    ssl: {
+      require: true,
+      rejectUnauthorized: false,
+    },
+    family: 4,
+  },
 
   define: {
     timestamps: true,
